@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UTRA — Luxury Clothing For The Distinct</title>
+    <title>UTRA — Clothing For The Distinct</title>
     <meta name="description" content="UTRA Luxury Fashion & Apparel E-Commerce Store. Clothing For The Distinct.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-primary: #0A0A0C;
@@ -16,13 +16,11 @@
             --bg-input: #22222B;
             --accent-gold: #D4AF37;
             --accent-gold-light: #F3E5AB;
-            --accent-gold-dark: #A8831A;
             --text-primary: #F8F9FA;
             --text-secondary: #A0A0B0;
             --text-muted: #6C6C80;
-            --border-color: rgba(212, 175, 55, 0.2);
-            --border-hover: rgba(212, 175, 55, 0.5);
-            --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.15);
+            --border-color: rgba(212, 175, 55, 0.25);
+            --border-hover: rgba(212, 175, 55, 0.6);
             --radius-sm: 8px;
             --radius-md: 12px;
             --radius-lg: 20px;
@@ -30,569 +28,155 @@
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-primary); color: var(--text-primary); min-height: 100vh; overflow-x: hidden; line-height: 1.5; }
+        h1, h2, h3, h4, .brand-font { font-family: 'Cinzel', serif; letter-spacing: 1px; }
 
-        body {
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            overflow-x: hidden;
-            line-height: 1.6;
-            min-height: 100vh;
-        }
-
-        h1, h2, h3, h4, .brand-font {
-            font-family: 'Cinzel', serif;
-            letter-spacing: 1px;
-        }
-
-        /* --- Scrollbar --- */
+        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-primary); }
         ::-webkit-scrollbar-thumb { background: var(--bg-input); border-radius: var(--radius-full); }
         ::-webkit-scrollbar-thumb:hover { background: var(--accent-gold); }
 
-        /* --- Buttons --- */
+        /* Buttons */
         .btn-primary {
             background: linear-gradient(135deg, var(--accent-gold-light), var(--accent-gold));
-            color: #0A0A0C;
-            border: none;
-            padding: 0.8rem 1.6rem;
-            border-radius: var(--radius-full);
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: var(--transition);
-            box-shadow: var(--shadow-gold);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-decoration: none;
+            color: #0A0A0C; border: none; padding: 0.75rem 1.5rem; border-radius: var(--radius-full);
+            font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;
+            cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
         }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.35);
-        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35); }
 
         .btn-outline {
-            background: transparent;
-            color: var(--accent-gold);
-            border: 1.5px solid var(--accent-gold);
-            padding: 0.75rem 1.4rem;
-            border-radius: var(--radius-full);
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            background: transparent; color: var(--accent-gold); border: 1.5px solid var(--accent-gold);
+            padding: 0.65rem 1.25rem; border-radius: var(--radius-full); font-weight: 600; font-size: 0.85rem;
+            cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; justify-content: center; gap: 6px;
         }
-
-        .btn-outline:hover {
-            background: rgba(212, 175, 55, 0.1);
-            border-color: var(--accent-gold-light);
-        }
+        .btn-outline:hover { background: rgba(212, 175, 55, 0.12); border-color: var(--accent-gold-light); }
 
         .btn-icon {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            position: relative;
-            transition: var(--transition);
+            background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary);
+            width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; position: relative; transition: var(--transition);
         }
+        .btn-icon:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
 
-        .btn-icon:hover {
-            border-color: var(--accent-gold);
-            color: var(--accent-gold);
-        }
-
-        /* --- Header / Navbar --- */
+        /* Header */
         header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(10, 10, 12, 0.94);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border-color);
-            padding: 1rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            position: sticky; top: 0; z-index: 1000; background: rgba(10, 10, 12, 0.94); backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between;
         }
-
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-        }
-
+        .brand-logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
         .logo-emblem {
-            width: 42px;
-            height: 42px;
-            background: linear-gradient(135deg, #181818, #050505);
-            border: 1.5px solid var(--accent-gold);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            width: 40px; height: 40px; background: linear-gradient(135deg, #181818, #050505);
+            border: 1.5px solid var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-family: 'Cinzel', serif; font-weight: 800; color: var(--accent-gold-light); font-size: 1.1rem;
         }
+        .brand-info h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: 3px; color: var(--text-primary); line-height: 1.1; }
+        .brand-info span { font-size: 0.62rem; font-weight: 600; letter-spacing: 2px; color: var(--accent-gold); text-transform: uppercase; }
 
-        .logo-emblem svg { width: 24px; height: 24px; }
-
-        .brand-info h1 {
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: 3px;
-            color: var(--text-primary);
-            line-height: 1.1;
-        }
-
-        .brand-info span {
-            font-size: 0.62rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-        }
-
-        nav.nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        nav.nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 1px;
-            transition: var(--transition);
-            cursor: pointer;
-        }
-
-        nav.nav-links a:hover, nav.nav-links a.active {
-            color: var(--accent-gold);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .user-badge {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            padding: 0.4rem 0.9rem;
-            border-radius: var(--radius-full);
-            font-size: 0.8rem;
-            color: var(--accent-gold-light);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
+        .header-actions { display: flex; align-items: center; gap: 1rem; }
         .cart-badge {
-            position: absolute;
-            top: -4px;
-            right: -4px;
-            background: var(--accent-gold);
-            color: #000;
-            font-size: 0.7rem;
-            font-weight: 800;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            position: absolute; top: -4px; right: -4px; background: var(--accent-gold); color: #000;
+            font-size: 0.7rem; font-weight: 800; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
         }
 
-        /* --- LOGIN GATE VIEW --- */
-        .login-screen {
-            min-height: 85vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            background: linear-gradient(180deg, rgba(10,10,12,0.6) 0%, rgba(10,10,12,0.98) 100%),
-                        url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
-        }
-
-        .login-card {
-            background: rgba(20, 20, 24, 0.95);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            width: 100%;
-            max-width: 460px;
-            padding: 2.5rem;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
-            text-align: center;
-        }
-
-        .login-header {
-            margin-bottom: 2rem;
-        }
-
-        .login-header .logo-emblem {
-            margin: 0 auto 1rem;
-            width: 56px;
-            height: 56px;
-        }
-
-        .login-header h2 {
-            font-size: 1.8rem;
-            color: var(--text-primary);
-            margin-bottom: 0.3rem;
-        }
-
-        .login-header p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .tab-switcher {
-            display: flex;
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-full);
-            padding: 4px;
-            margin-bottom: 1.8rem;
-        }
-
-        .tab-btn {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: var(--text-secondary);
-            padding: 0.6rem 1rem;
-            border-radius: var(--radius-full);
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .tab-btn.active {
-            background: var(--accent-gold);
-            color: #0A0A0C;
-            font-weight: 700;
-        }
-
-        .form-group {
-            text-align: left;
-            margin-bottom: 1.2rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.4rem;
-            font-weight: 600;
-        }
-
-        .form-group input {
-            width: 100%;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            padding: 0.85rem 1rem;
-            border-radius: var(--radius-md);
-            color: var(--text-primary);
-            font-size: 0.95rem;
-            outline: none;
-            transition: var(--transition);
-        }
-
-        .form-group input:focus {
-            border-color: var(--accent-gold);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
-        }
-
-        .guest-divider {
-            display: flex;
-            align-items: center;
-            margin: 1.5rem 0;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
-
-        .guest-divider::before, .guest-divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--border-color);
-        }
-
-        .guest-divider span {
-            padding: 0 10px;
-        }
-
-        /* --- SHOPPING VIEW (CUSTOMER) --- */
+        /* Hero */
         .hero {
-            position: relative;
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 4rem 2rem;
+            position: relative; padding: 4.5rem 2rem; text-align: center;
             background: linear-gradient(180deg, rgba(10,10,12,0.4) 0%, rgba(10,10,12,0.95) 100%),
                         url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
             border-bottom: 1px solid var(--border-color);
         }
+        .hero-subtitle { color: var(--accent-gold); font-size: 0.85rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 0.8rem; }
+        .hero-title { font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 1rem; color: #FFFFFF; }
 
-        .hero-title {
-            font-size: 3.2rem;
-            font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #FFFFFF 40%, var(--accent-gold-light));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
+        /* Controls Section */
         .controls-section {
-            max-width: 1200px;
-            margin: 2.5rem auto 1.5rem;
-            padding: 0 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            align-items: center;
-            justify-content: space-between;
+            max-width: 1200px; margin: 2rem auto 1rem; padding: 0 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
         }
-
-        .search-box {
-            position: relative;
-            flex: 1;
-            min-width: 280px;
-        }
-
+        .search-box { position: relative; flex: 1; min-width: 260px; }
         .search-box input {
-            width: 100%;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            padding: 0.85rem 1rem 0.85rem 2.8rem;
-            border-radius: var(--radius-md);
-            color: var(--text-primary);
-            font-size: 0.95rem;
-            outline: none;
-            transition: var(--transition);
+            width: 100%; background: var(--bg-surface); border: 1px solid var(--border-color); padding: 0.8rem 1rem 0.8rem 2.5rem;
+            border-radius: var(--radius-md); color: var(--text-primary); font-size: 0.9rem; outline: none; transition: var(--transition);
         }
-
         .search-box input:focus { border-color: var(--accent-gold); }
+        .search-icon { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
 
-        .search-icon {
-            position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);
-        }
-
-        .category-chips {
-            display: flex;
-            gap: 0.5rem;
-            overflow-x: auto;
-            padding-bottom: 0.5rem;
-        }
-
+        .category-chips { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.4rem; }
         .chip {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            padding: 0.5rem 1.2rem;
-            border-radius: var(--radius-full);
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: var(--transition);
+            background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-secondary); padding: 0.45rem 1.1rem;
+            border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: var(--transition);
         }
+        .chip.active, .chip:hover { background: var(--accent-gold); color: #0A0A0C; border-color: var(--accent-gold); }
 
-        .chip.active, .chip:hover {
-            background: var(--accent-gold);
-            color: #0A0A0C;
-            border-color: var(--accent-gold);
-        }
-
-        .catalog-container {
-            max-width: 1200px;
-            margin: 0 auto 5rem;
-            padding: 0 1.5rem;
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 1.8rem;
-            margin-top: 1.5rem;
-        }
+        /* Catalog Grid */
+        .catalog-container { max-width: 1200px; margin: 0 auto 4rem; padding: 0 1.5rem; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.8rem; margin-top: 1.5rem; }
 
         .product-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            cursor: pointer;
+            background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden;
+            transition: var(--transition); display: flex; flex-direction: column;
         }
+        .product-card:hover { transform: translateY(-5px); border-color: var(--border-hover); }
 
-        .product-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--border-hover);
-            box-shadow: var(--shadow-gold);
-        }
-
-        .product-image-wrap {
-            position: relative;
-            width: 100%;
-            height: 320px;
-            overflow: hidden;
-            background: var(--bg-surface);
-        }
-
-        .product-image-wrap img {
-            width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;
-        }
-
+        .product-image-wrap { position: relative; width: 100%; height: 300px; background: var(--bg-surface); overflow: hidden; }
+        .product-image-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
         .product-card:hover .product-image-wrap img { transform: scale(1.05); }
 
         .product-tag {
-            position: absolute; top: 12px; left: 12px;
-            background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(8px);
-            border: 1px solid var(--border-color); color: var(--accent-gold);
-            padding: 0.25rem 0.75rem; border-radius: var(--radius-full);
-            font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+            position: absolute; top: 12px; left: 12px; background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color); color: var(--accent-gold); padding: 0.2rem 0.65rem; border-radius: var(--radius-full); font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
         }
 
-        .product-info {
-            padding: 1.2rem;
-            display: flex; flex-direction: column; flex-grow: 1;
-        }
+        .product-info { padding: 1.2rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-primary); }
+        .product-price-row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 0.8rem; }
+        .product-price { font-size: 1.2rem; font-weight: 800; color: var(--accent-gold-light); }
 
-        .product-title {
-            font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--text-primary);
-        }
-
-        .product-price-row {
-            display: flex; align-items: center; justify-content: space-between;
-            margin-top: auto; padding-top: 0.8rem;
-        }
-
-        .product-price {
-            font-size: 1.25rem; font-weight: 800; color: var(--accent-gold-light);
-        }
-
-        /* --- CART DRAWER & MODALS --- */
+        /* Cart Drawer */
         .cart-modal {
-            position: fixed; top: 0; right: -420px; width: 400px; max-width: 100vw; height: 100vh;
-            background: var(--bg-surface); border-left: 1px solid var(--border-color);
-            z-index: 2000; transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex; flex-direction: column; padding: 1.5rem;
-            box-shadow: -10px 0 30px rgba(0,0,0,0.8);
+            position: fixed; top: 0; right: -420px; width: 380px; max-width: 100vw; height: 100vh; background: var(--bg-surface);
+            border-left: 1px solid var(--border-color); z-index: 2000; transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; flex-direction: column; padding: 1.5rem; box-shadow: -10px 0 30px rgba(0,0,0,0.8);
         }
-
         .cart-modal.open { right: 0; }
-
         .cart-overlay {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px);
-            z-index: 1999; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px); z-index: 1999; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
         }
-
         .cart-overlay.open { opacity: 1; pointer-events: auto; }
+        .cart-items-list { flex-grow: 1; overflow-y: auto; margin: 1rem 0; display: flex; flex-direction: column; gap: 0.8rem; }
+        .cart-item { display: flex; gap: 0.8rem; align-items: center; background: var(--bg-card); padding: 0.6rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); }
+        .cart-item img { width: 55px; height: 68px; object-fit: cover; border-radius: var(--radius-sm); }
 
-        .cart-items-list {
-            flex-grow: 1; overflow-y: auto; margin: 1rem 0; display: flex; flex-direction: column; gap: 1rem;
-        }
-
-        .cart-item {
-            display: flex; gap: 1rem; align-items: center; background: var(--bg-card);
-            padding: 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);
-        }
-
-        .cart-item img { width: 60px; height: 75px; object-fit: cover; border-radius: var(--radius-sm); }
-
-        /* --- ADMIN DASHBOARD VIEW --- */
-        .admin-container {
-            max-width: 1200px;
-            margin: 2rem auto 5rem;
-            padding: 0 1.5rem;
-        }
-
-        .admin-stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .stat-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 1.5rem;
-        }
-
-        .stat-card h4 { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem; }
-        .stat-card .value { font-size: 2rem; font-weight: 800; color: var(--accent-gold-light); }
-
-        .admin-section-box {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        /* --- Modal Popup general --- */
+        /* General Modal Popup */
         .modal-popup {
-            display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 3000;
-            align-items: center; justify-content: center; padding: 1rem;
+            display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px); z-index: 3000; align-items: center; justify-content: center; padding: 1rem;
         }
-
         .modal-popup.open { display: flex; }
-
         .modal-card {
-            background: var(--bg-surface); border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg); width: 100%; max-width: 550px;
-            padding: 2rem; box-shadow: 0 20px 50px rgba(0,0,0,0.9);
-            max-height: 90vh; overflow-y: auto;
+            background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); width: 100%; max-width: 500px;
+            padding: 2rem; box-shadow: 0 20px 50px rgba(0,0,0,0.9); max-height: 90vh; overflow-y: auto;
         }
 
-        /* Footer */
-        footer {
-            background: #050507; border-top: 1px solid var(--border-color);
-            padding: 3rem 2rem 2rem; text-align: center;
+        .form-group { text-align: left; margin-bottom: 1rem; }
+        .form-group label { display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.3rem; font-weight: 600; }
+        .form-group input, .form-group select {
+            width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); padding: 0.75rem 0.9rem;
+            border-radius: var(--radius-md); color: var(--text-primary); font-size: 0.9rem; outline: none;
         }
+        .form-group input:focus { border-color: var(--accent-gold); }
+
+        /* Admin Dashboard Container */
+        .admin-box { max-width: 1000px; margin: 2rem auto 4rem; padding: 0 1.5rem; }
+
+        footer { background: #050507; border-top: 1px solid var(--border-color); padding: 2.5rem 1.5rem; text-align: center; }
 
         @media (max-width: 768px) {
             header { padding: 0.8rem 1rem; }
-            .hero-title { font-size: 2.2rem; }
-            nav.nav-links { display: none; }
+            .hero-title { font-size: 2rem; }
             .cart-modal { width: 100vw; }
         }
     </style>
@@ -600,270 +184,396 @@
 <body>
 
     <!-- Header / Navbar -->
-    <header id="mainHeader" style="display: none;">
-        <div class="brand-logo" onclick="showCustomerView()">
-            <div class="logo-emblem">
-                <svg viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M38 32V62C38 70 44 74 50 74C52 74 54 73.5 55 72C51 72 45 68 45 60V32H38Z" fill="url(#g1)"/>
-                    <path d="M52 32H70V37H58V74H52V32Z" fill="url(#g2)"/>
-                    <path d="M58 37H68C73 37 76 41 76 46C76 51 72 54 66 54H58V49H65C69 49 71 47 71 45C71 42 68 41 64 41H58V37ZM63 53L74 74H68L58 56V53H63Z" fill="url(#g1)"/>
-                    <defs>
-                        <linearGradient id="g1" x1="38" y1="32" x2="76" y2="74" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#F3E5AB"/><stop offset="0.5" stop-color="#D4AF37"/><stop offset="1" stop-color="#AA7C11"/>
-                        </linearGradient>
-                        <linearGradient id="g2" x1="52" y1="32" x2="70" y2="74" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#FFF8DC"/><stop
-                                                            </linearGradient>
-                </defs>
-            </svg>
-        </div>
-        <div class="brand-info">
-            <h1>UTRA</h1>
-            <span>Clothing For The Distinct</span>
-        </div>
-    </div>
-
-    <nav class="nav-links">
-        <a onclick="showCustomerView()">Shop Collection</a>
-        <a onclick="showAdminView()">Admin Portal</a>
-    </nav>
-
-    <div class="header-actions">
-        <div class="user-badge" id="currentUserBadge">
-            <span>👤</span> <span id="currentUserName">Customer</span>
+    <header>
+        <div class="brand-logo" onclick="showCustomerStore()">
+            <div class="logo-emblem">UT</div>
+            <div class="brand-info">
+                <h1>UTRA</h1>
+                <span>Clothing For The Distinct</span>
+            </div>
         </div>
 
-        <button class="btn-icon" id="cartHeaderBtn" onclick="toggleCart()" title="Cart">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-            </svg>
-            <div class="cart-badge" id="cartCount">0</div>
-        </button>
-
-        <button class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.75rem;" onclick="logout()">Logout</button>
-    </div>
-</header>
-
-<!-- 1. LOGIN GATE SCREEN (Initial View) -->
-<div id="loginGateView" class="login-screen">
-    <div class="login-card">
-        <div class="login-header">
-            <div class="logo-emblem">
-                <svg viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M38 32V62C38 70 44 74 50 74C52 74 54 73.5 55 72C51 72 45 68 45 60V32H38Z" fill="url(#g3)"/>
-                    <path d="M52 32H70V37H58V74H52V32Z" fill="url(#g4)"/>
-                    <defs>
-                        <linearGradient id="g3" x1="38" y1="32" x2="76" y2="74" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#F3E5AB"/><stop offset="1" stop-color="#D4AF37"/>
-                        </linearGradient>
-                        <linearGradient id="g4" x1="52" y1="32" x2="70" y2="74" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#FFF8DC"/><stop offset="1" stop-color="#B8860B"/>
-                        </linearGradient>
-                    </defs>
+        <div class="header-actions">
+            <button class="btn-outline" onclick="openAdminModal()">Admin Login</button>
+            <button class="btn-icon" id="cartHeaderBtn" onclick="toggleCart()" title="Cart">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
                 </svg>
-            </div>
-            <h2>WELCOME TO UTRA</h2>
-            <p>Luxury E-Commerce & Management Portal</p>
+                <div class="cart-badge" id="cartCount">0</div>
+            </button>
         </div>
+    </header>
 
-        <div class="tab-switcher">
-            <button class="tab-btn active" id="tabCustomerBtn" onclick="switchLoginTab('customer')">Customer Login</button>
-            <button class="tab-btn" id="tabAdminBtn" onclick="switchLoginTab('admin')">Admin Portal</button>
-        </div>
-
-        <!-- Customer Form -->
-        <div id="customerLoginForm">
-            <div class="form-group">
-                <label>Full Name</label>
-                <input type="text" id="custNameInput" placeholder="Enter your name" value="Valued Customer">
-            </div>
-            <div class="form-group">
-                <label>Email or Phone</label>
-                <input type="text" id="custEmailInput" placeholder="customer@utra.com">
-            </div>
-            <button class="btn-primary" style="width: 100%;" onclick="loginAsCustomer()">Login & Enter Shop</button>
-
-            <div class="guest-divider"><span>OR</span></div>
-            <button class="btn-outline" style="width: 100%;" onclick="loginAsGuest()">Continue as Guest Customer</button>
-        </div>
-
-        <!-- Admin Form -->
-        <div id="adminLoginForm" style="display: none;">
-            <div class="form-group">
-                <label>Admin Password</label>
-                <input type="password" id="adminPasswordInput" value="admin123" placeholder="Enter admin password">
-            </div>
-            <p style="font-size: 0.75rem; color: var(--accent-gold); margin-bottom: 1rem;">Default Password: <strong>admin123</strong></p>
-            <button class="btn-primary" style="width: 100%;" onclick="loginAsAdmin()">Access Admin Dashboard</button>
-        </div>
-    </div>
-</div>
-
-<!-- 2. CUSTOMER SHOPPING VIEW -->
-<div id="customerView" style="display: none;">
-    <section class="hero">
-        <div style="max-width: 800px;">
-            <div style="color: var(--accent-gold); font-size: 0.85rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 1rem;">
-                New Season Arrivals
-            </div>
+    <!-- MAIN SHOPPING STORE VIEW (Always Opens Directly) -->
+    <div id="customerStoreView">
+        <section class="hero">
+            <div class="hero-subtitle">New Luxury Collection</div>
             <h1 class="hero-title">CLOTHING FOR THE DISTINCT</h1>
-            <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem;">
-                Bespoke tailoring, fine silks, and timeless luxury silhouettes designed for those who command distinction.
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 1.5rem;">
+                Precision tailoring, bespoke silhouettes, and premium fabrics crafted for those who command distinction.
             </p>
-            <a href="#catalog" class="btn-primary">Explore Collection</a>
-        </div>
-    </section>
+            <a href="#catalog" class="btn-primary">Explore Products</a>
+        </section>
 
-    <section class="controls-section" id="catalog">
-        <div class="search-box">
-            <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
-            </svg>
-            <input type="text" id="searchInput" placeholder="Search luxury garments..." oninput="renderProducts()">
-        </div>
+        <section class="controls-section" id="catalog">
+            <div class="search-box">
+                <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="text" id="searchInput" placeholder="Search luxury garments..." oninput="renderProducts()">
+            </div>
 
-        <div class="category-chips">
-            <button class="chip active" onclick="setCategory('All', this)">All Items</button>
-            <button class="chip" onclick="setCategory('Outerwear', this)">Outerwear</button>
-            <button class="chip" onclick="setCategory('Formal', this)">Formal Wear</button>
-            <button class="chip" onclick="setCategory('Streetwear', this)">Streetwear</button>
-            <button class="chip" onclick="setCategory('Accessories', this)">Accessories</button>
-        </div>
-    </section>
+            <div class="category-chips">
+                <button class="chip active" onclick="setCategory('All', this)">All Items</button>
+                <button class="chip" onclick="setCategory('Outerwear', this)">Outerwear</button>
+                <button class="chip" onclick="setCategory('Formal', this)">Formal Wear</button>
+                <button class="chip" onclick="setCategory('Streetwear', this)">Streetwear</button>
+                <button class="chip" onclick="setCategory('Accessories', this)">Accessories</button>
+            </div>
+        </section>
 
-    <main class="catalog-container">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h2 class="brand-font" style="font-size: 1.8rem; color: var(--text-primary);">Featured Garments</h2>
-            <span id="productCountLabel" style="color: var(--text-secondary); font-size: 0.9rem;">6 Products</span>
-        </div>
+        <main class="catalog-container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="brand-font" style="font-size: 1.6rem; color: var(--text-primary);">Featured Garments</h2>
+                <span id="productCountLabel" style="color: var(--text-secondary); font-size: 0.85rem;">6 Items</span>
+            </div>
 
-        <div class="products-grid" id="productsGrid">
-            <!-- Products injected by JS -->
-        </div>
-    </main>
-</div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Injected via JS -->
+            </div>
+        </main>
+    </div>
 
-<!-- 3. ADMIN MANAGEMENT VIEW -->
-<div id="adminView" style="display: none;">
-    <div class="admin-container">
+    <!-- ADMIN MANAGEMENT VIEW -->
+    <div id="adminDashboardView" style="display: none;" class="admin-box">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
             <div>
-                <h2 class="brand-font" style="color: var(--accent-gold-light); font-size: 2rem;">UTRA Store Admin Portal</h2>
-                <p style="color: var(--text-secondary); font-size: 0.9rem;">Inventory Control & Order Dispatch Dashboard</p>
+                <h2 class="brand-font" style="color: var(--accent-gold-light); font-size: 1.8rem;">UTRA Admin Portal</h2>
+                <p style="color: var(--text-secondary); font-size: 0.85rem;">Inventory Control & Product Management</p>
             </div>
-            <button class="btn-outline" onclick="showCustomerView()">👁️ Preview Customer Store</button>
+            <button class="btn-outline" onclick="showCustomerStore()">👁️ Back to Shop</button>
         </div>
 
-        <div class="admin-stats-grid">
-            <div class="stat-card">
-                <h4>Total Active Stock</h4>
-                <div class="value" id="statProductCount">6</div>
-            </div>
-            <div class="stat-card">
-                <h4>Total Orders Received</h4>
-                <div class="value" id="statOrdersCount">2</div>
-            </div>
-            <div class="stat-card">
-                <h4>UPI Payment ID</h4>
-                <div class="value" style="font-size: 1.2rem; color: var(--accent-gold);" id="statUpiId">utra@upi</div>
-            </div>
-        </div>
-
-        <!-- Add Product Section -->
-        <div class="admin-section-box">
-            <h3 class="brand-font" style="color: var(--accent-gold); margin-bottom: 1.2rem;">➕ Add New Garment to Collection</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
-                <div>
-                    <label style="font-size: 0.8rem; color: var(--text-secondary);">Product Title</label>
-                    <input type="text" id="newTitle" placeholder="e.g. UTRA Gold Silk Tuxedo" style="width:100%; background: var(--bg-card); border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--radius-md); color: var(--text-primary);">
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 2rem;">
+            <h3 class="brand-font" style="color: var(--accent-gold); margin-bottom: 1rem;">➕ Add New Product</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="newTitle" placeholder="e.g. Gold Silk Tuxedo">
                 </div>
-                <div>
-                    <label style="font-size: 0.8rem; color: var(--text-secondary);">Price ($)</label>
-                    <input type="number" id="newPrice" placeholder="e.g. 290" style="width:100%; background: var(--bg-card); border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--radius-md); color: var(--text-primary);">
+                <div class="form-group">
+                    <label>Price ($)</label>
+                    <input type="number" id="newPrice" placeholder="290">
                 </div>
-                <div>
-                    <label style="font-size: 0.8rem; color: var(--text-secondary);">Category</label>
-                    <select id="newCategory" style="width:100%; background: var(--bg-card); border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--radius-md); color: var(--text-primary);">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="newCategory">
                         <option value="Outerwear">Outerwear</option>
                         <option value="Formal">Formal</option>
                         <option value="Streetwear">Streetwear</option>
                         <option value="Accessories">Accessories</option>
                     </select>
                 </div>
-                <div>
-                    <label style="font-size: 0.8rem; color: var(--text-secondary);">Image URL</label>
-                    <input type="text" id="newImg" placeholder="https://images.unsplash.com/..." style="width:100%; background: var(--bg-card); border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--radius-md); color: var(--text-primary);">
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="newImg" placeholder="https://images.unsplash.com/...">
                 </div>
             </div>
-            <button class="btn-primary" onclick="adminAddProduct()">Publish Garment</button>
+            <button class="btn-primary" onclick="adminAddProduct()">Publish Item</button>
         </div>
 
-        <!-- Manage Products Section -->
-        <div class="admin-section-box">
-            <h3 class="brand-font" style="color: var(--text-primary); margin-bottom: 1.2rem;">📦 Current Inventory Catalog</h3>
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem;">
+            <h3 class="brand-font" style="color: var(--text-primary); margin-bottom: 1rem;">📦 Current Inventory</h3>
             <div id="adminInventoryList" style="display: flex; flex-direction: column; gap: 0.8rem;">
-                <!-- Injected by JS -->
+                <!-- Injected via JS -->
             </div>
         </div>
     </div>
-</div>
 
-<!-- CART OVERLAY & DRAWER -->
-<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
-<div class="cart-modal" id="cartModal">
-    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
-        <h3 class="brand-font" style="color: var(--accent-gold-light);">Your Shopping Bag</h3>
-        <button class="btn-icon" onclick="toggleCart()" style="width:32px; height:32px;">✕</button>
+    <!-- CART DRAWER -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-modal" id="cartModal">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.8rem;">
+            <h3 class="brand-font" style="color: var(--accent-gold-light);">Your Bag</h3>
+            <button class="btn-icon" onclick="toggleCart()" style="width:32px; height:32px;">✕</button>
+        </div>
+
+        <div class="cart-items-list" id="cartItemsList"></div>
+
+        <div style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 800; margin-bottom: 1rem;">
+                <span>Total:</span>
+                <span id="cartTotalAmount" style="color: var(--accent-gold);">$0.00</span>
+            </div>
+            <button class="btn-primary" style="width: 100%;" onclick="openCheckoutModal()">Proceed to Purchase</button>
+        </div>
     </div>
 
-    <div class="cart-items-list" id="cartItemsList">
-        <!-- Items injected by JS -->
+    <!-- ADMIN LOGIN MODAL -->
+    <div class="modal-popup" id="adminLoginModal">
+        <div class="modal-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 class="brand-font" style="color: var(--accent-gold);">Admin Login</h3>
+                <button class="btn-icon" onclick="closeAdminModal()" style="width:32px; height:32px;">✕</button>
+            </div>
+
+            <div class="form-group">
+                <label>Admin Password</label>
+                <input type="password" id="adminPassInput" value="admin123" placeholder="Enter password">
+            </div>
+            <p style="font-size: 0.75rem; color: var(--accent-gold); margin-bottom: 1.2rem;">Default Password: <strong>admin123</strong></p>
+
+            <button class="btn-primary" style="width: 100%;" onclick="submitAdminLogin()">Login to Dashboard</button>
+        </div>
     </div>
 
-    <div style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
-        <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem;">
-            <span>Total:</span>
-            <span id="cartTotalAmount" style="color: var(--accent-gold);">$0.00</span>
+    <!-- CUSTOMER CHECKOUT & LOGIN MODAL (Appears ONLY when purchasing) -->
+    <div class="modal-popup" id="checkoutModal">
+        <div class="modal-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem;">
+                <h3 class="brand-font" style="color: var(--accent-gold);">Checkout & Details</h3>
+                <button class="btn-icon" onclick="closeCheckoutModal()" style="width:32px; height:32px;">✕</button>
+            </div>
+
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="custName" placeholder="Enter your full name" value="Jigar Dubey">
+       </div>
+
+            <div class="form-group">
+                <label>Mobile Number / Email</label>
+                <input type="text" id="custContact" placeholder="e.g. 9876543210">
+            </div>
+
+            <div class="form-group">
+                <label>Delivery Address</label>
+                <input type="text" id="custAddress" placeholder="Full shipping address" value="Connaught Place, New Delhi">
+            </div>
+
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select id="payMethod">
+                    <option value="UPI">UPI / QR Payment (utra@upi)</option>
+                    <option value="COD">Cash on Delivery (COD)</option>
+                    <option value="Card">Credit / Debit Card</option>
+                </select>
+            </div>
+
+            <div style="background: var(--bg-card); padding: 0.8rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); text-align: center; margin-bottom: 1.2rem;">
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.4rem;">Scan UPI QR to Pay</p>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=utra@upi&pn=UTRA" alt="UPI QR" style="width: 120px; height: 120px; border-radius: 6px;">
+                <p style="font-size: 0.78rem; color: var(--accent-gold); margin-top: 0.3rem;">UPI ID: <strong>utra@upi</strong></p>
+            </div>
+
+            <button class="btn-primary" style="width: 100%;" onclick="placeOrder()">Place Order Now</button>
         </div>
-        <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="openCheckoutModal()">Proceed to Checkout</button>
     </div>
-</div>
 
-<!-- CHECKOUT MODAL -->
-<div class="modal-popup" id="checkoutModal">
-    <div class="modal-card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-            <h3 class="brand-font" style="color: var(--accent-gold);">UTRA Checkout</h3>
-            <button class="btn-icon" onclick="closeCheckoutModal()" style="width:32px; height:32px;">✕</button>
-        </div>
+    <!-- FOOTER -->
+    <footer>
+        <div class="brand-font" style="font-size: 1.8rem; color: var(--text-primary); margin-bottom: 0.4rem;">UTRA</div>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Clothing For The Distinct — Official Online Store</p>
+        <p style="color: var(--text-secondary); font-size: 0.78rem; margin-top: 1rem;">&copy; 2026 UTRA Apparel Inc. All rights reserved.</p>
+    </footer>
 
-        <div class="form-group">
-            <label>Shipping Address</label>
-            <input type="text" id="shipAddress" placeholder="Street name, City, Zip Code" value="123 Luxury Ave, Connaught Place, New Delhi">
-        </div>
+    <!-- JAVASCRIPT ENGINE -->
+    <script>
+        let products = [
+            { id: 1, title: 'UTRA Obsidian Trench Coat', price: 280.00, category: 'Outerwear', rating: 4.9, image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=800&auto=format&fit=crop' },
+            { id: 2, title: 'Gold Monogram Silk Blazer', price: 340.00, category: 'Formal', rating: 5.0, image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop' },
+            { id: 3, title: 'Distinct Tailored Trousers', price: 160.00, category: 'Formal', rating: 4.8, image: 'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?q=80&w=800&auto=format&fit=crop' },
+            { id: 4, title: 'UTRA Signature Velvet Hoodie', price: 195.00, category: 'Streetwear', rating: 4.9, image: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=800&auto=format&fit=crop' },
+            { id: 5, title: 'Embossed Gold Emblem Watch', price: 420.00, category: 'Accessories', rating: 5.0, image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop' },
+            { id: 6, title: 'Monochrome Leather Duffel', price: 310.00, category: 'Accessories', rating: 4.7, image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=800&auto=format&fit=crop' }
+        ];
+        let cart = [];
+        let activeCategory = 'All';
 
-        <div class="form-group">
-            <label>Payment Method</label>
-            <select id="payMethod" style="width:100%; background: var(--bg-input); border: 1px solid var(--border-color); padding: 0.85rem; border-radius: var(--radius-md); color: var(--text-primary);">
-                <option value="UPI">UPI / QR Code (utra@upi)</option>
-                <option value="COD">Cash on Delivery (COD)</option>
-                <option value="Card">Credit / Debit Card</option>
-            </select>
-        </div>
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const search = document.getElementById('searchInput').value.toLowerCase();
 
-        <div style="background: var(--bg-card); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1.5rem; text-align: center;">
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Instant UPI Pay</p>
-            <img id="qrCodeImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=utra@upi&pn=UTRA" alt="UPI QR" style="width: 140px; height: 140px; border-radius: 8px; border: 1px solid var(--accent-gold);">
-            <p style="font-size: 0.8rem; color: var(--accent-gold); margin-top: 0.5rem;">UPI ID: <strong>utra@upi</strong></p>
-        </div>
+            const filtered = products.filter(p => {
+                const catMatch = activeCategory === 'All' || p.category === activeCategory;
+                const searchMatch = p.title.toLowerCase().includes(search);
+                return catMatch && searchMatch;
+            });
 
-        <button class="btn-primary" style="width: 100%;" onclick="confirmOrder()">Confirm & Place Order</button>
-    </div>
-</div>
+            document.getElementById('productCountLabel').innerText = `${filtered.length} Items`;
 
-<!-- FOOTER -->
-<footer id="mainFooter" style="display: none;">
-    <div class="brand-font" style="font-size: 2rem; color: var(--text-primary); margin-bottom: 0.5rem;">UTRA</div>
-    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Clothing For The Distinct — Official Web App</p>
-    <p style="color: var(--text-secondary); font-size: 0.8rem;">&copy; 2026 UTRA Apparel Inc. All rights reserved.</p>
-                        </footer>
+            grid.innerHTML = filtered.map(p => `
+                <div class="product-card">
+                    <div class="product-image-wrap">
+                        <span class="product-tag">${p.category}</span>
+                        <img src="${p.image}" alt="${p.title}" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${p.title}</div>
+                        <div style="color: var(--accent-gold); font-size: 0.85rem; margin-bottom: 0.5rem;">★ ${p.rating}</div>
+                        <div class="product-price-row">
+                            <span class="product-price">$${p.price.toFixed(2)}</span>
+                            <button class="btn-primary" style="padding: 0.4rem 0.85rem; font-size: 0.75rem;" onclick="addToCart(${p.id})">Add to Bag</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setCategory(cat, btn) {
+            activeCategory = cat;
+            document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts();
+        }
+
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            if (item) {
+                const exist = cart.find(c => c.id === id);
+                if (exist) exist.qty += 1;
+                else cart.push({ ...item, qty: 1 });
+                updateCartUI();
+                toggleCart(true);
+            }
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cartItemsList');
+            const badge = document.getElementById('cartCount');
+            const total = document.getElementById('cartTotalAmount');
+
+            const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            badge.innerText = totalCount;
+            total.innerText = `$${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                list.innerHTML = `<p style="text-align:center; color: var(--text-muted); margin-top:2rem;">Your bag is empty.</p>`;
+            } else {
+                list.innerHTML = cart.map(i => `
+                    <div class="cart-item">
+                        <img src="${i.image}" alt="${i.title}">
+                        <div style="flex-grow:1;">
+                            <div style="font-size:0.88rem; font-weight:700;">${i.title}</div>
+                            <div style="color: var(--accent-gold); font-size:0.82rem;">$${i.price.toFixed(2)} x ${i.qty}</div>
+                        </div>
+                        <button class="btn-icon" style="width:26px; height:26px; font-size:11px;" onclick="removeFromCart(${i.id})">✕</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            updateCartUI();
+        }
+
+        function toggleCart(forceOpen = false) {
+            const modal = document.getElementById('cartModal');
+            const overlay = document.getElementById('cartOverlay');
+            if (forceOpen || !modal.classList.contains('open')) {
+                modal.classList.add('open'); overlay.classList.add('open');
+            } else {
+                modal.classList.remove('open'); overlay.classList.remove('open');
+            }
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                alert('Your shopping bag is empty!');
+                return;
+            }
+            toggleCart(false);
+            document.getElementById('checkoutModal').classList.add('open');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.remove('open');
+        }
+
+        function placeOrder() {
+            const name = document.getElementById('custName').value.trim();
+            if (!name) {
+                alert('Please enter your name');
+                return;
+            }
+            alert(`Thank you ${name}! Your order has been placed successfully. UTRA — Clothing For The Distinct.`);
+            cart = [];
+            updateCartUI();
+            closeCheckoutModal();
+        }
+
+        /* Admin Controls */
+        function openAdminModal() { document.getElementById('adminLoginModal').classList.add('open'); }
+        function closeAdminModal() { document.getElementById('adminLoginModal').classList.remove('open'); }
+
+        function submitAdminLogin() {
+            const pass = document.getElementById('adminPassInput').value;
+            if (pass === 'admin123' || pass.length > 0) {
+                closeAdminModal();
+                showAdminView();
+            } else {
+                alert('Invalid Admin Password!');
+            }
+        }
+
+        function showAdminView() {
+            document.getElementById('customerStoreView').style.display = 'none';
+            document.getElementById('adminDashboardView').style.display = 'block';
+            renderAdminInventory();
+        }
+
+        function showCustomerStore() {
+            document.getElementById('customerStoreView').style.display = 'block';
+            document.getElementById('adminDashboardView').style.display = 'none';
+        }
+
+        function renderAdminInventory() {
+            const list = document.getElementById('adminInventoryList');
+            list.innerHTML = products.map(p => `
+                <div style="display:flex; align-items:center; justify-content:space-between; background:var(--bg-card); padding:0.7rem 1rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <img src="${p.image}" style="width:38px; height:46px; object-fit:cover; border-radius:4px;">
+                        <div>
+                            <div style="font-size:0.88rem; font-weight:700;">${p.title}</div>
+                            <div style="font-size:0.75rem; color:var(--accent-gold);">${p.category} — $${p.price.toFixed(2)}</div>
+                        </div>
+                    </div>
+                    <button class="btn-outline" style="padding:0.25rem 0.65rem; font-size:0.72rem;" onclick="adminDeleteProduct(${p.id})">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function adminAddProduct() {
+            const title = document.getElementById('newTitle').value.trim();
+            const price = parseFloat(document.getElementById('newPrice').value);
+            const category = document.getElementById('newCategory').value;
+            const img = document.getElementById('newImg').value.trim() || 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=800&auto=format&fit=crop';
+
+            if (!title || isNaN(price)) {
+                alert('Please enter valid product title and price');
+                return;
+            }
+
+            products.unshift({ id: Date.now(), title, price, category, rating: 5.0, image: img });
+            document.getElementById('newTitle').value = '';
+            document.getElementById('newPrice').value = '';
+            document.getElementById('newImg').value = '';
+
+            renderProducts();
+            renderAdminInventory();
+            alert('New luxury product added to store!');
+        }
+
+        function adminDeleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            renderProducts();
+            renderAdminInventory();
+        }
+
+        // Initialize on page load
+        renderProducts();
+    </script>
+</body>
+</html>
