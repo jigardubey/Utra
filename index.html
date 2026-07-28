@@ -613,3 +613,257 @@
                         </linearGradient>
                         <linearGradient id="g2" x1="52" y1="32" x2="70" y2="74" gradientUnits="userSpaceOnUse">
                             <stop stop-color="#FFF8DC"/><stop
+                                                            </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <div class="brand-info">
+            <h1>UTRA</h1>
+            <span>Clothing For The Distinct</span>
+        </div>
+    </div>
+
+    <nav class="nav-links">
+        <a onclick="showCustomerView()">Shop Collection</a>
+        <a onclick="showAdminView()">Admin Portal</a>
+    </nav>
+
+    <div class="header-actions">
+        <div class="user-badge" id="currentUserBadge">
+            <span>👤</span> <span id="currentUserName">Customer</span>
+        </div>
+
+        <button class="btn-icon" id="cartHeaderBtn" onclick="toggleCart()" title="Cart">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <div class="cart-badge" id="cartCount">0</div>
+        </button>
+
+        <button class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.75rem;" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<!-- 1. LOGIN GATE SCREEN (Initial View) -->
+<div id="loginGateView" class="login-screen">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="logo-emblem">
+                <svg viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M38 32V62C38 70 44 74 50 74C52 74 54 73.5 55 72C51 72 45 68 45 60V32H38Z" fill="url(#g3)"/>
+                    <path d="M52 32H70V37H58V74H52V32Z" fill="url(#g4)"/>
+                    <defs>
+                        <linearGradient id="g3" x1="38" y1="32" x2="76" y2="74" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#F3E5AB"/><stop offset="1" stop-color="#D4AF37"/>
+                        </linearGradient>
+                        <linearGradient id="g4" x1="52" y1="32" x2="70" y2="74" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FFF8DC"/><stop offset="1" stop-color="#B8860B"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h2>WELCOME TO UTRA</h2>
+            <p>Luxury E-Commerce & Management Portal</p>
+        </div>
+
+        <div class="tab-switcher">
+            <button class="tab-btn active" id="tabCustomerBtn" onclick="switchLoginTab('customer')">Customer Login</button>
+            <button class="tab-btn" id="tabAdminBtn" onclick="switchLoginTab('admin')">Admin Portal</button>
+        </div>
+
+        <!-- Customer Form -->
+        <div id="customerLoginForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="custNameInput" placeholder="Enter your name" value="Valued Customer">
+            </div>
+            <div class="form-group">
+                <label>Email or Phone</label>
+                <input type="text" id="custEmailInput" placeholder="customer@utra.com">
+            </div>
+            <button class="btn-primary" style="width: 100%;" onclick="loginAsCustomer()">Login & Enter Shop</button>
+
+            <div class="guest-divider"><span>OR</span></div>
+            <button class="btn-outline" style="width: 100%;" onclick="loginAsGuest()">Continue as Guest Customer</button>
+        </div>
+
+        <!-- Admin Form -->
+        <div id="adminLoginForm" style="display: none;">
+            <div class="form-group">
+                <label>Admin Password</label>
+                <input type="password" id="adminPasswordInput" value="admin123" placeholder="Enter admin password">
+            </div>
+            <p style="font-size: 0.75rem; color: var(--accent-gold); margin-bottom: 1rem;">Default Password: <strong>admin123</strong></p>
+            <button class="btn-primary" style="width: 100%;" onclick="loginAsAdmin()">Access Admin Dashboard</button>
+        </div>
+    </div>
+</div>
+
+<!-- 2. CUSTOMER SHOPPING VIEW -->
+<div id="customerView" style="display: none;">
+    <section class="hero">
+        <div style="max-width: 800px;">
+            <div style="color: var(--accent-gold); font-size: 0.85rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 1rem;">
+                New Season Arrivals
+            </div>
+            <h1 class="hero-title">CLOTHING FOR THE DISTINCT</h1>
+            <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem;">
+                Bespoke tailoring, fine silks, and timeless luxury silhouettes designed for those who command distinction.
+            </p>
+            <a href="#catalog" class="btn-primary">Explore Collection</a>
+        </div>
+    </section>
+
+    <section class="controls-section" id="catalog">
+        <div class="search-box">
+            <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search luxury garments..." oninput="renderProducts()">
+        </div>
+
+        <div class="category-chips">
+            <button class="chip active" onclick="setCategory('All', this)">All Items</button>
+            <button class="chip" onclick="setCategory('Outerwear', this)">Outerwear</button>
+            <button class="chip" onclick="setCategory('Formal', this)">Formal Wear</button>
+            <button class="chip" onclick="setCategory('Streetwear', this)">Streetwear</button>
+            <button class="chip" onclick="setCategory('Accessories', this)">Accessories</button>
+        </div>
+    </section>
+
+    <main class="catalog-container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 class="brand-font" style="font-size: 1.8rem; color: var(--text-primary);">Featured Garments</h2>
+            <span id="productCountLabel" style="color: var(--text-secondary); font-size: 0.9rem;">6 Products</span>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products injected by JS -->
+        </div>
+    </main>
+</div>
+
+<!-- 3. ADMIN MANAGEMENT VIEW -->
+<div id="adminView" style="display: none;">
+    <div class="admin-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+            <div>
+                <h2 class="brand-font" style="color: var(--accent-gold-light); font-size: 2rem;">UTRA Store Admin Portal</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Inventory Control & Order Dispatch Dashboard</p>
+            </div>
+            <button class="btn-outline" onclick="showCustomerView()">👁️ Preview Customer Store</button>
+        </div>
+
+        <div class="admin-stats-grid">
+            <div class="stat-card">
+                <h4>Total Active Stock</h4>
+                <div class="value" id="statProductCount">6</div>
+            </div>
+            <div class="stat-card">
+                <h4>Total Orders Received</h4>
+                <div class="value" id="statOrdersCount">2</div>
+            </div>
+            <div class="stat-card">
+                <h4>UPI Payment ID</h4>
+                <div class="value" style="font-size: 1.2rem; color: var(--accent-gold);" id="statUpiId">utra@upi</div>
+            </div>
+        </div>
+
+        <!-- Add Product Section -->
+        <div class="admin-section-box">
+            <h3 class="brand-font" style="color: var(--accent-gold); margin-bottom: 1.2rem;">➕ Add New Garment to Collection</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                <div>
+                    <label style="font-size: 0.8rem; color: var(--text-secondary);">Product Title</label>
+                    <input type="text" id="newTitle" placeholder="e.g. UTRA Gold Silk Tuxedo" style="width:100%; background: var(--bg-card); border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--radius-md); color: var(--text-primary);">
+                </div>
+                <div>
+                    <label style="font-size: 0.8rem; color: var(--text-secondary);">Price ($)</label>
+                    <input type="number" id="newPrice" placeholder="e.g. 290" style="width:100%; background: var(--bg-card); border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--radius-md); color: var(--text-primary);">
+                </div>
+                <div>
+                    <label style="font-size: 0.8rem; color: var(--text-secondary);">Category</label>
+                    <select id="newCategory" style="width:100%; background: var(--bg-card); border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--radius-md); color: var(--text-primary);">
+                        <option value="Outerwear">Outerwear</option>
+                        <option value="Formal">Formal</option>
+                        <option value="Streetwear">Streetwear</option>
+                        <option value="Accessories">Accessories</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size: 0.8rem; color: var(--text-secondary);">Image URL</label>
+                    <input type="text" id="newImg" placeholder="https://images.unsplash.com/..." style="width:100%; background: var(--bg-card); border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--radius-md); color: var(--text-primary);">
+                </div>
+            </div>
+            <button class="btn-primary" onclick="adminAddProduct()">Publish Garment</button>
+        </div>
+
+        <!-- Manage Products Section -->
+        <div class="admin-section-box">
+            <h3 class="brand-font" style="color: var(--text-primary); margin-bottom: 1.2rem;">📦 Current Inventory Catalog</h3>
+            <div id="adminInventoryList" style="display: flex; flex-direction: column; gap: 0.8rem;">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CART OVERLAY & DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-modal" id="cartModal">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+        <h3 class="brand-font" style="color: var(--accent-gold-light);">Your Shopping Bag</h3>
+        <button class="btn-icon" onclick="toggleCart()" style="width:32px; height:32px;">✕</button>
+    </div>
+
+    <div class="cart-items-list" id="cartItemsList">
+        <!-- Items injected by JS -->
+    </div>
+
+    <div style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
+        <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem;">
+            <span>Total:</span>
+            <span id="cartTotalAmount" style="color: var(--accent-gold);">$0.00</span>
+        </div>
+        <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="openCheckoutModal()">Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-popup" id="checkoutModal">
+    <div class="modal-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 class="brand-font" style="color: var(--accent-gold);">UTRA Checkout</h3>
+            <button class="btn-icon" onclick="closeCheckoutModal()" style="width:32px; height:32px;">✕</button>
+        </div>
+
+        <div class="form-group">
+            <label>Shipping Address</label>
+            <input type="text" id="shipAddress" placeholder="Street name, City, Zip Code" value="123 Luxury Ave, Connaught Place, New Delhi">
+        </div>
+
+        <div class="form-group">
+            <label>Payment Method</label>
+            <select id="payMethod" style="width:100%; background: var(--bg-input); border: 1px solid var(--border-color); padding: 0.85rem; border-radius: var(--radius-md); color: var(--text-primary);">
+                <option value="UPI">UPI / QR Code (utra@upi)</option>
+                <option value="COD">Cash on Delivery (COD)</option>
+                <option value="Card">Credit / Debit Card</option>
+            </select>
+        </div>
+
+        <div style="background: var(--bg-card); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1.5rem; text-align: center;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Instant UPI Pay</p>
+            <img id="qrCodeImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=utra@upi&pn=UTRA" alt="UPI QR" style="width: 140px; height: 140px; border-radius: 8px; border: 1px solid var(--accent-gold);">
+            <p style="font-size: 0.8rem; color: var(--accent-gold); margin-top: 0.5rem;">UPI ID: <strong>utra@upi</strong></p>
+        </div>
+
+        <button class="btn-primary" style="width: 100%;" onclick="confirmOrder()">Confirm & Place Order</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="mainFooter" style="display: none;">
+    <div class="brand-font" style="font-size: 2rem; color: var(--text-primary); margin-bottom: 0.5rem;">UTRA</div>
+    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Clothing For The Distinct — Official Web App</p>
+    <p style="color: var(--text-secondary); font-size: 0.8rem;">&copy; 2026 UTRA Apparel Inc. All rights reserved.</p>
+                        </footer>
