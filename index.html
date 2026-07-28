@@ -194,7 +194,6 @@
         </div>
 
         <div class="header-actions">
-            <button class="btn-outline" onclick="openAdminModal()">Admin Login</button>
             <button class="btn-icon" id="cartHeaderBtn" onclick="toggleCart()" title="Cart">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
@@ -309,7 +308,7 @@
         </div>
     </div>
 
-    <!-- ADMIN LOGIN MODAL -->
+    <!-- ADMIN LOGIN MODAL (Secret Password Required) -->
     <div class="modal-popup" id="adminLoginModal">
         <div class="modal-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
@@ -317,11 +316,10 @@
                 <button class="btn-icon" onclick="closeAdminModal()" style="width:32px; height:32px;">✕</button>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" style="margin-bottom: 1.5rem;">
                 <label>Admin Password</label>
-                <input type="password" id="adminPassInput" value="admin123" placeholder="Enter password">
+                <input type="password" id="adminPassInput" value="" placeholder="Enter secret admin password">
             </div>
-            <p style="font-size: 0.75rem; color: var(--accent-gold); margin-bottom: 1.2rem;">Default Password: <strong>admin123</strong></p>
 
             <button class="btn-primary" style="width: 100%;" onclick="submitAdminLogin()">Login to Dashboard</button>
         </div>
@@ -338,7 +336,7 @@
             <div class="form-group">
                 <label>Your Name</label>
                 <input type="text" id="custName" placeholder="Enter your full name" value="Jigar Dubey">
-       </div>
+            </div>
 
             <div class="form-group">
                 <label>Mobile Number / Email</label>
@@ -369,13 +367,12 @@
         </div>
     </div>
 
-    <!-- FOOTER -->
+    <!-- FOOTER (Double Tap "UTRA" or Copyright for Secret Admin Access) -->
     <footer>
-        <div class="brand-font" style="font-size: 1.8rem; color: var(--text-primary); margin-bottom: 0.4rem;">UTRA</div>
+        <div class="brand-font" style="font-size: 1.8rem; color: var(--text-primary); margin-bottom: 0.4rem; cursor: pointer; user-select: none;" onclick="secretAdminTrigger()">UTRA</div>
         <p style="color: var(--text-muted); font-size: 0.85rem;">Clothing For The Distinct — Official Online Store</p>
-        <p style="color: var(--text-secondary); font-size: 0.78rem; margin-top: 1rem;">&copy; 2026 UTRA Apparel Inc. All rights reserved.</p>
+        <p style="color: var(--text-secondary); font-size: 0.78rem; margin-top: 1rem; cursor: pointer; user-select: none;" onclick="secretAdminTrigger()">&copy; 2026 UTRA Apparel Inc. All rights reserved.</p>
     </footer>
-
     <!-- JAVASCRIPT ENGINE -->
     <script>
         let products = [
@@ -504,17 +501,27 @@
             closeCheckoutModal();
         }
 
-        /* Admin Controls */
+        /* Secret Admin Controls */
+        let secretClickCount = 0;
+        function secretAdminTrigger() {
+            secretClickCount++;
+            if (secretClickCount >= 2) {
+                secretClickCount = 0;
+                openAdminModal();
+            }
+        }
+
         function openAdminModal() { document.getElementById('adminLoginModal').classList.add('open'); }
         function closeAdminModal() { document.getElementById('adminLoginModal').classList.remove('open'); }
 
         function submitAdminLogin() {
-            const pass = document.getElementById('adminPassInput').value;
-            if (pass === 'admin123' || pass.length > 0) {
+            const pass = document.getElementById('adminPassInput').value.trim();
+            if (pass === 'admin123') {
+                document.getElementById('adminPassInput').value = '';
                 closeAdminModal();
                 showAdminView();
             } else {
-                alert('Invalid Admin Password!');
+                alert('Invalid Admin Password! Please enter correct password.');
             }
         }
 
