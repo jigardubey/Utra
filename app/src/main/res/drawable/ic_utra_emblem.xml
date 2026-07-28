@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Outer Dark Circle -->
+    <path
+        android:pathData="M54,4 A50,50 0 1,1 53.9,4 Z"
+        android:fillColor="#181818" />
+
+    <!-- Gold Rim -->
+    <path
+        android:pathData="M54,6 A48,48 0 1,1 53.9,6 Z"
+        android:strokeWidth="2"
+        android:strokeColor="#D4AF37"
+        android:fillColor="#00000000" />
+
+    <!-- Gold UR Monogram Emblem -->
+    <!-- U Left Stem -->
+    <path
+        android:pathData="M38,30 L38,60 C38,68 44,72 50,72 C52,72 54,71.5 55,70 C51,70 45,66 45,58 L45,30 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="38"
+                android:startY="30"
+                android:endX="55"
+                android:endY="72"
+                android:type="linear">
+                <item android:color="#F3E5AB" android:offset="0.0" />
+                <item android:color="#D4AF37" android:offset="0.5" />
+                <item android:color="#AA7C11" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Central Stem T/R & Right R Loop -->
+    <path
+        android:pathData="M52,30 L70,30 L70,35 L58,35 L58,72 L52,72 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="52"
+                android:startY="30"
+                android:endX="70"
+                android:endY="72"
+                android:type="linear">
+                <item android:color="#FFF8DC" android:offset="0.0" />
+                <item android:color="#E5C158" android:offset="0.5" />
+                <item android:color="#B8860B" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- R Loop & Leg -->
+    <path
+        android:pathData="M58,35 L68,35 C73,35 76,39 76,44 C76,49 72,52 66,52 L58,52 L58,47 L65,47 C69,47 71,45 71,43 C71,40 68,39 64,39 L58,39 Z M63,51 L74,72 L68,72 L58,54 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="58"
+                android:startY="35"
+                android:endX="76"
+                android:endY="72"
+                android:type="linear">
+                <item android:color="#F3E5AB" android:offset="0.0" />
+                <item android:color="#D4AF37" android:offset="0.5" />
+                <item android:color="#996515" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Small Sparkle Accent at bottom -->
+    <path
+        android:fillColor="#F3E5AB"
+        android:pathData="M54,76 L55,78 L57,79 L55,80 L54,82 L53,80 L51,79 L53,78 Z" />
+</vector>
